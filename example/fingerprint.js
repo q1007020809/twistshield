@@ -22,7 +22,7 @@ function getHashValue(str) {
 function getCanvasFingerprint() {
     const canvas = window.document.createElement("canvas");
     const ctx = canvas.getContext("2d");
-    ctx.fillText("twisted-fp", 2, 15);
+    ctx.fillText("twistshield-fp", 2, 15);
     const canvasFp = canvas.toDataURL();
     return getHashValue(canvasFp);
 }
@@ -238,7 +238,7 @@ function hookFetch() {
           if (!headers) {
             headers = {};
           }
-          headers["X-Twisted-Sign"] = getSign();
+          headers["X-TwistShield-Sign"] = getSign();
           options.headers = headers;
           return nativeFetch(url, options);
       }

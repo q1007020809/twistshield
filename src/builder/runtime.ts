@@ -42,7 +42,7 @@ const obfuscatorOptions: JavaScriptObfuscator.ObfuscatorOptions = {
 	selfDefending: true,
 	// debugProtection: true,
 	// debugProtectionInterval: 2000,
-	// reservedNames: ["^TwistedRuntimeBundle$", "^TwistedRuntime$"],
+	// reservedNames: ["^TwistShieldRuntimeBundle$", "^TwistShieldRuntime$"],
 	stringArrayCallsTransform: true,
 	stringArrayCallsTransformThreshold: 1,
 	stringArrayIndexesType: ["hexadecimal-number"],

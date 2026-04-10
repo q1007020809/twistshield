@@ -201,7 +201,7 @@ More IR / opcode detail: **[ir.md](./ir.md)**.
 
 ## Running in the browser
 
-The built `runtime.js` is an **IIFE**; it runs the VM in the page context (default deps `[window, console]`, matching the compile-time dependency table). There is **no** global API such as `TwistedRuntime.run`—if older docs say otherwise, trust the current build.
+The built `runtime.js` is an **IIFE**; it runs the VM in the page context (default deps `[window, console]`, matching the compile-time dependency table). There is **no** global API such as `TwistShieldRuntime.run`—if older docs say otherwise, trust the current build.
 
 ---
 

@@ -4,7 +4,7 @@
 
 ## 项目概述（整体设计 & 当前仓库）
 
-Twisted 是一个反爬虫虚拟机系统，从整体设计上包含三个核心模块：
+TwistShield 是一个反爬虫虚拟机系统，从整体设计上包含三个核心模块：
 - **Encoder**: JavaScript 到字节码的编译器
 - **Runtime**: 栈式虚拟机（目标形态为 Rust，实现阶段使用 TypeScript VM 原型）
 - **OLLVM**: JavaScript 代码混淆器
@@ -20,7 +20,7 @@ Twisted 是一个反爬虫虚拟机系统，从整体设计上包含三个核心
 - **可标注/可分析**：IR 的 Block、Instruction、Arg 都可以挂载 `tags`，用于指纹采集、反调试、控制不同区域的混淆强度；
 - **规范位置**：IR 的完整字段与示例定义在 `docs/ir.md`，新增 Pass / 修改指令集时需要优先与该文件保持一致。
 
-> 当前这个仓库是 Twisted 的 **TypeScript 实现原型**，在单一包中集成了 Encoder、TypeScript VM 以及部分 OLLVM 能力，文件结构见下文。
+> 当前这个仓库是 TwistShield 的 **TypeScript 实现原型**，在单一包中集成了 Encoder、TypeScript VM 以及部分 OLLVM 能力，文件结构见下文。
 
 ## 当前仓库结构与模块
 
