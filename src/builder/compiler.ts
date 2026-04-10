@@ -1,0 +1,46 @@
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import Compiler from "../compiler/compiler.js";
+import Assembler from "../assembler/assembler.js";
+import { dirname } from "node:path";
+import Obfuscator from "../obfuscator/obfuscator.js";
+import { ArithmeticDeformationPass } from "../obfuscator/passes/arithmetic.js";
+
+interface Bundle {
+	bytecode: number[];
+	meta: string[];
+}
+interface BundleBuildOptions {
+	obfuscate?: boolean;
+}
+
+function compileSourceToBundle(
+	source: string,
+	options: BundleBuildOptions = {},
+): Bundle {
+	const compiler = new Compiler(source);
+	let ir = compiler.compile();
+	if (options.obfuscate) {
+		const obfuscator = new Obfuscator([new ArithmeticDeformationPass()]);
+		ir = obfuscator.obfuscate(ir);
+	}
+	const assembler = new Assembler();
+	return assembler.assemble(ir) as Bundle;
+}
+
+async function buildBundle(
+	inputPath: string,
+	outputPath: string,
+	options: BundleBuildOptions = {},
+): Promise<Bundle> {
+	const source = await readFile(inputPath, "utf-8");
+	const bundle = compileSourceToBundle(source, options);
+
+	await mkdir(dirname(outputPath), { recursive: true });
+
+	await writeFile(outputPath, JSON.stringify(bundle), "utf-8");
+	console.log(`Compiled bundle written to: ${outputPath}`);
+	return bundle;
+}
+
+export { buildBundle };
+export { compileSourceToBundle };

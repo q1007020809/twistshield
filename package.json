@@ -1,0 +1,45 @@
+{
+  "name": "twistshield",
+  "version": "1.0.0",
+  "description": "Hybrid JavaScript protection toolkit with bytecode VM and fallback compilation",
+  "license": "GPL-3.0",
+  "author": "0xfffb",
+  "type": "module",
+  "main": "dist/cli.js",
+  "bin": {
+    "twistshield": "dist/cli.js",
+    "twisted": "dist/cli.js"
+  },
+  "scripts": {
+    "cli": "node --import tsx src/cli.ts",
+    "test": "node --import tsx --test tests/compiler.test.ts tests/vm.test.ts tests/obfuscator.test.ts tests/hybrid.test.ts",
+    "test:watch": "node --import tsx --test --watch tests/compiler.test.ts tests/vm.test.ts tests/obfuscator.test.ts tests/hybrid.test.ts",
+    "debugger": "tsx src/debugger.ts",
+    "typecheck": "tsc --noEmit",
+    "build:ts": "tsc",
+    "build": "npm run build:ts",
+    "build:bundle": "npm run cli -- build files/fingerprint.js dist/browser/bundle.json",
+    "build:runtime": "npm run cli -- runtime dist/browser/bundle.json dist/browser/runtime.js",
+    "build:all": "npm run cli -- all example/fingerprint.js dist/browser/bundle.json dist/browser/runtime.js --obfuscate",
+    "build:all:plain": "npm run cli -- all example/fingerprint.js dist/browser/bundle.json dist/browser/runtime.js",
+    "build:hybrid": "npm run cli -- hybrid example/fingerprint.js dist/browser/hybrid-runtime.js --obfuscate",
+    "format": "prettier --write \"src/**/*.{js,ts}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,js}\""
+  },
+  "devDependencies": {
+    "@babel/generator": "^7.28.3",
+    "@babel/parser": "^7.24.7",
+    "@babel/traverse": "^7.24.7",
+    "@babel/types": "^7.24.7",
+    "@types/babel__generator": "^7.6.8",
+    "@types/babel__traverse": "^7.20.5",
+    "@types/jsdom": "^27.0.0",
+    "@types/node": "^24.10.1",
+    "esbuild": "^0.27.4",
+    "javascript-obfuscator": "^5.4.1",
+    "jsdom": "^27.3.0",
+    "prettier": "^3.7.4",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
